@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #e5edf8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #020617;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(34, 211, 238, 0.14), transparent 34rem),
+    radial-gradient(circle at 88% 18%, rgba(217, 70, 239, 0.14), transparent 30rem),
+    linear-gradient(180deg, #020617 0%, #08111f 48%, #020617 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(103, 232, 249, 0.35);
+  color: #fff;
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.editor-prose h1 {
+  margin: 1.2rem 0 0.75rem;
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.editor-prose h2 {
+  margin: 1.5rem 0 0.7rem;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  font-weight: 850;
+}
+
+.editor-prose h3 {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.editor-prose p {
+  margin: 0.85rem 0;
+  color: #cbd5e1;
+}
+
+.editor-prose ul,
+.editor-prose ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+  color: #cbd5e1;
+}
+
+.editor-prose ul {
+  list-style: disc;
+}
+
+.editor-prose ol {
+  list-style: decimal;
+}
+
+.editor-prose blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid #67e8f9;
+  background: rgba(103, 232, 249, 0.08);
+  padding: 1rem 1.1rem;
+  color: #e0f2fe;
+}
+
+.editor-prose pre {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: #020617;
+  padding: 1rem;
+  color: #a7f3d0;
+  font-family: var(--font-mono);
+}
+
+.editor-prose code {
+  border-radius: 0.4rem;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 0.15rem 0.35rem;
+  color: #a7f3d0;
+  font-family: var(--font-mono);
+}
+
+.editor-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.editor-prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.editor-prose .is-editor-empty:first-child::before {
+  float: left;
+  height: 0;
+  color: #475569;
+  content: attr(data-placeholder);
+  pointer-events: none;
 }

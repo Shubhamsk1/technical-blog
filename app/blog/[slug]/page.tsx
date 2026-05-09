@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import CommentSection from '@/app/components/CommentSection';
 import { normalizeTags } from '@/lib/blogs';
+import dynamic from 'next/dynamic';
+
+const BlockNoteRenderer = dynamic(() => import('@/app/components/BlockNoteRenderer'), { ssr: false });
 
 export default async function BlogPostPage({
   params,
@@ -41,29 +44,29 @@ export default async function BlogPostPage({
   const tags = normalizeTags(blog.tags);
 
   return (
-    <main className="min-h-screen bg-white py-16">
+    <main className="surface-grid min-h-screen py-16 text-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-6">
-          <div className="rounded-3xl overflow-hidden border border-gray-200 shadow-sm">
+          <div className="rounded-[2rem] overflow-hidden border border-white/10 bg-white/[0.06] shadow-2xl shadow-cyan-950/20 backdrop-blur">
             {blog.cover ? (
               <img src={blog.cover} alt={blog.title} className="h-96 w-full object-cover" />
             ) : (
-              <div className="h-96 w-full bg-slate-100" />
+              <div className="h-96 w-full bg-[radial-gradient(circle_at_20%_20%,rgba(103,232,249,0.32),transparent_30%),linear-gradient(135deg,#0f172a,#111827_45%,#581c87)]" />
             )}
-            <div className="space-y-4 bg-white p-8">
-              <div className="flex flex-wrap items-center gap-3 text-sm text-blue-600 font-semibold">
+            <div className="space-y-5 p-8">
+              <div className="flex flex-wrap items-center gap-3 text-sm text-cyan-300 font-bold">
                 <span>{blog.category}</span>
                 {tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-blue-100 px-3 py-1 text-blue-700">
+                  <span key={tag} className="rounded-full bg-cyan-300/10 px-3 py-1 text-cyan-200">
                     #{tag}
                   </span>
                 ))}
               </div>
-              <h1 className="text-4xl font-bold text-gray-900">{blog.title}</h1>
-              <p className="text-lg text-gray-600">{blog.excerpt}</p>
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+              <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">{blog.title}</h1>
+              <p className="text-lg leading-8 text-slate-300">{blog.excerpt}</p>
+              <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 overflow-hidden rounded-full bg-slate-200">
+                  <div className="h-12 w-12 overflow-hidden rounded-full bg-slate-800">
                     {blog.author.avatar ? (
                       <img
                         src={blog.author.avatar}
@@ -71,14 +74,14 @@ export default async function BlogPostPage({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center text-sm text-gray-600">
+                      <span className="flex h-full w-full items-center justify-center text-sm text-slate-300">
                         {blog.author.name.charAt(0)}
                       </span>
                     )}
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">{blog.author.name}</p>
-                    <p className="text-gray-500">{blog.author.bio || 'Developer and storyteller'}</p>
+                    <p className="font-bold text-white">{blog.author.name}</p>
+                    <p className="text-slate-400">{blog.author.bio || 'Developer and storyteller'}</p>
                   </div>
                 </div>
                 <span>{new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}</span>
@@ -88,36 +91,36 @@ export default async function BlogPostPage({
             </div>
           </div>
 
-          <article className="prose prose-slate max-w-none rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
-            <div dangerouslySetInnerHTML={{ __html: blog.content }} />
+          <article className="max-w-none rounded-[2rem] border border-white/10 bg-slate-950/75 p-8 shadow-2xl shadow-slate-950/30 backdrop-blur">
+            <BlockNoteRenderer content={blog.content} />
           </article>
 
           <section className="grid gap-8 lg:grid-cols-[1fr_320px]">
             <div className="space-y-6">
-              <div className="rounded-3xl border border-gray-200 bg-slate-50 p-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-3">About the author</h2>
-                <p className="text-gray-600">{blog.author.bio || 'A builder who shares practical tutorials, architecture guides and technical essays.'}</p>
+              <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
+                <h2 className="text-xl font-black text-white mb-3">About the author</h2>
+                <p className="text-slate-300">{blog.author.bio || 'A builder who shares practical tutorials, architecture guides and technical essays.'}</p>
               </div>
 
               <CommentSection blogId={blog.id} initialComments={comments} />
             </div>
 
-            <aside className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick stats</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
+            <aside className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-slate-950/20 backdrop-blur">
+              <h3 className="text-lg font-black text-white mb-4">Quick stats</h3>
+              <ul className="space-y-3 text-sm text-slate-300">
                 <li>
-                  <span className="font-semibold text-gray-900">{blog._count.likes}</span> likes
+                  <span className="font-black text-white">{blog._count.likes}</span> likes
                 </li>
                 <li>
-                  <span className="font-semibold text-gray-900">{blog.comments.length}</span> comments
+                  <span className="font-black text-white">{blog.comments.length}</span> comments
                 </li>
                 <li>
-                  Category: <span className="font-semibold text-gray-900">{blog.category}</span>
+                  Category: <span className="font-black text-white">{blog.category}</span>
                 </li>
               </ul>
-              <div className="mt-6 rounded-3xl bg-blue-50 p-5">
-                <p className="text-sm text-blue-900">Want to keep creating stories like this? Open your dashboard and publish instantly.</p>
-                <Link href="/dashboard/new" className="mt-4 inline-block rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+              <div className="mt-6 rounded-3xl bg-cyan-300/10 p-5">
+                <p className="text-sm text-cyan-100">Want to keep creating stories like this? Open your dashboard and publish instantly.</p>
+                <Link href="/dashboard/new" className="mt-4 inline-block rounded-full bg-cyan-300 px-5 py-3 text-sm font-black text-slate-950 hover:bg-cyan-200">
                   Write an article
                 </Link>
               </div>

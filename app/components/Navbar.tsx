@@ -11,32 +11,32 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="text-lg font-bold text-gray-900">
-          Technical Blog
+        <Link href="/" className="text-lg font-black tracking-normal text-white">
+          SignalForge
         </Link>
 
-        <div className="flex items-center gap-5 text-sm font-medium text-gray-700">
-          <Link href="/blogs" className="hover:text-blue-600">
+        <div className="flex items-center gap-5 text-sm font-semibold text-slate-300">
+          <Link href="/blogs" className="hover:text-cyan-300">
             Articles
           </Link>
-          <Link href="/categories" className="hover:text-blue-600">
+          <Link href="/categories" className="hover:text-cyan-300">
             Categories
           </Link>
           {isAuthenticated ? (
             <>
-              <Link href="/dashboard" className="hover:text-blue-600">
+              <Link href="/dashboard" className="hover:text-cyan-300">
                 Dashboard
               </Link>
-              <Link href="/profile" className="hover:text-blue-600">
+              <Link href="/profile" className="hover:text-cyan-300">
                 Profile
               </Link>
             </>
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              className="rounded-full bg-cyan-300 px-4 py-2 font-black text-slate-950 hover:bg-cyan-200"
             >
               Sign in
             </Link>

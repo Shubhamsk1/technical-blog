@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { verifyToken } from '@/lib/auth';
-import { formatBlogList, formatTags, serializeTags } from '@/lib/blogs';
+import { formatBlogList, formatTags, normalizeTags } from '@/lib/blogs';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(req: NextRequest) {
@@ -29,10 +29,12 @@ export async function GET(req: NextRequest) {
 
     if (category) where.category = category;
     if (search) {
+      const normalizedSearch = search.toLowerCase();
       where.OR = [
-        { title: { contains: search } },
-        { excerpt: { contains: search } },
-        { tags: { contains: search.toLowerCase() } },
+        { title: { contains: search, mode: 'insensitive' } },
+        { excerpt: { contains: search, mode: 'insensitive' } },
+        { content: { contains: search, mode: 'insensitive' } },
+        { tags: { has: normalizedSearch } },
       ];
     }
 
@@ -109,7 +111,7 @@ export async function POST(req: NextRequest) {
         excerpt: excerpt || '',
         cover,
         category,
-        tags: serializeTags(tags),
+        tags: normalizeTags(tags),
         slug,
         readTime,
         published,

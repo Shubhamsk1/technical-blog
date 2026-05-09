@@ -29,12 +29,12 @@ const categories = [
 
 export default function CategoriesPage() {
   return (
-    <main className="min-h-screen bg-white py-16">
+    <main className="surface-grid min-h-screen py-16 text-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-sm uppercase tracking-[0.3em] text-blue-600 font-semibold">Browse topics</p>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-bold text-gray-900">Explore categories for technical writing</h1>
-          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">Choose a topic and discover the newest articles, tutorials and deep dives from the developer community.</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan-300 font-black">Browse topics</p>
+          <h1 className="mt-4 text-4xl sm:text-6xl font-black text-white">Explore technical lanes</h1>
+          <p className="mt-4 text-slate-300 max-w-2xl mx-auto">Choose a topic and discover the newest articles, tutorials and deep dives.</p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -42,10 +42,10 @@ export default function CategoriesPage() {
             <Link
               key={category.title}
               href={`/blogs?category=${encodeURIComponent(category.title)}`}
-              className="group block rounded-3xl border border-gray-200 bg-slate-50 p-8 transition hover:-translate-y-1 hover:border-blue-300 hover:bg-white"
+              className="group block rounded-3xl border border-white/10 bg-white/[0.06] p-8 backdrop-blur transition hover:-translate-y-1 hover:border-cyan-300/40"
             >
-              <h2 className="text-2xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600">{category.title}</h2>
-              <p className="text-gray-600">{category.description}</p>
+              <h2 className="text-2xl font-black text-white mb-3 group-hover:text-cyan-200">{category.title}</h2>
+              <p className="text-slate-300">{category.description}</p>
             </Link>
           ))}
         </div>

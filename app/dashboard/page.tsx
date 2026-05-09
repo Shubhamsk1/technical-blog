@@ -36,65 +36,66 @@ export default function Dashboard() {
     }
   };
 
-  if (loading) return <div className="text-center py-12">Loading...</div>;
+  if (loading) return <div className="text-center py-12 text-slate-300">Loading...</div>;
 
   return (
-    <div className="max-w-6xl mx-auto p-6">
+    <main className="surface-grid min-h-screen">
+    <div className="max-w-6xl mx-auto p-6 py-14">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">My Articles</h1>
-          <p className="mt-2 text-gray-600">Manage drafts and published stories from your dashboard.</p>
+          <h1 className="text-4xl font-black text-white">My Articles</h1>
+          <p className="mt-2 text-slate-300">Manage drafts and published stories from your dashboard.</p>
         </div>
         <Link
           href="/dashboard/new"
-          className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex items-center justify-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-black text-slate-950 hover:bg-cyan-200"
         >
           Write New Article
         </Link>
       </div>
 
       {blogs.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-gray-300 bg-slate-50 p-12 text-center">
-          <p className="text-xl font-semibold text-gray-900">No articles yet</p>
-          <p className="mt-3 text-gray-600">Start writing your first technical story and publish it to the community.</p>
+        <div className="rounded-3xl border border-dashed border-white/15 bg-white/[0.06] p-12 text-center backdrop-blur">
+          <p className="text-xl font-black text-white">No articles yet</p>
+          <p className="mt-3 text-slate-300">Start writing your first technical story and publish it to the community.</p>
           <Link
             href="/dashboard/new"
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+            className="mt-6 inline-flex items-center justify-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-black text-slate-950 hover:bg-cyan-200"
           >
             Create article
           </Link>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.06] shadow-2xl shadow-slate-950/20 backdrop-blur">
           <table className="min-w-full border-collapse text-left">
-            <thead className="bg-gray-50">
+            <thead className="bg-white/[0.06]">
               <tr>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-900">Title</th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-900">Status</th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-900">Views</th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-900">Actions</th>
+                <th className="px-6 py-4 text-sm font-black text-white">Title</th>
+                <th className="px-6 py-4 text-sm font-black text-white">Status</th>
+                <th className="px-6 py-4 text-sm font-black text-white">Views</th>
+                <th className="px-6 py-4 text-sm font-black text-white">Actions</th>
               </tr>
             </thead>
             <tbody>
               {blogs.map((blog) => (
-                <tr key={blog.id} className="border-t border-gray-200 hover:bg-gray-50">
-                  <td className="px-6 py-4 text-sm text-gray-900">{blog.title}</td>
+                <tr key={blog.id} className="border-t border-white/10 hover:bg-white/[0.04]">
+                  <td className="px-6 py-4 text-sm text-slate-100">{blog.title}</td>
                   <td className="px-6 py-4 text-sm">
                     <span
                       className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                        blog.published ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                        blog.published ? 'bg-emerald-300/15 text-emerald-200' : 'bg-amber-300/15 text-amber-200'
                       }`}
                     >
                       {blog.published ? 'Published' : 'Draft'}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">{blog.views}</td>
+                  <td className="px-6 py-4 text-sm text-slate-400">{blog.views}</td>
                   <td className="px-6 py-4 text-sm space-x-3">
-                    <Link href={`/dashboard/${blog.id}`} className="text-blue-600 hover:text-blue-700">
+                    <Link href={`/dashboard/${blog.id}`} className="text-cyan-300 hover:text-cyan-200">
                       Edit
                     </Link>
                     {blog.published && (
-                      <Link href={`/blog/${blog.slug}`} className="text-gray-600 hover:text-gray-700">
+                      <Link href={`/blog/${blog.slug}`} className="text-slate-400 hover:text-white">
                         View
                       </Link>
                     )}
@@ -106,5 +107,6 @@ export default function Dashboard() {
         </div>
       )}
     </div>
+    </main>
   );
 }

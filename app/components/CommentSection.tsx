@@ -67,23 +67,23 @@ export default function CommentSection({
   };
 
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="text-xl font-semibold text-gray-900 mb-4">Comments</h2>
+    <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-slate-950/20 backdrop-blur">
+      <h2 className="text-xl font-black text-white mb-4">Comments</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <label className="block text-sm font-medium text-gray-700">Add a comment</label>
+        <label className="block text-sm font-bold text-slate-300">Add a comment</label>
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
           rows={4}
-          className="w-full rounded-2xl border border-gray-300 px-4 py-3 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300"
           placeholder="Share your thoughts..."
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-300">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-full bg-cyan-300 px-6 py-3 text-sm font-black text-slate-950 hover:bg-cyan-200 disabled:opacity-50"
         >
           {loading ? 'Posting...' : 'Post comment'}
         </button>
@@ -91,12 +91,12 @@ export default function CommentSection({
 
       <div className="mt-8 space-y-6">
         {comments.length === 0 ? (
-          <p className="text-sm text-gray-600">No comments yet. Be the first to share your thoughts.</p>
+          <p className="text-sm text-slate-400">No comments yet. Be the first to share your thoughts.</p>
         ) : (
           comments.map((comment) => (
-            <div key={comment.id} className="rounded-3xl border border-gray-100 bg-slate-50 p-5">
+            <div key={comment.id} className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-10 w-10 overflow-hidden rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-semibold">
+                <div className="h-10 w-10 overflow-hidden rounded-full bg-cyan-300/10 text-cyan-200 flex items-center justify-center font-black">
                   {comment.author.avatar ? (
                     <img
                       src={comment.author.avatar}
@@ -108,11 +108,11 @@ export default function CommentSection({
                   )}
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">{comment.author.name}</p>
-                  <p className="text-xs text-gray-500">{new Date(comment.createdAt).toLocaleString()}</p>
+                  <p className="font-bold text-white">{comment.author.name}</p>
+                  <p className="text-xs text-slate-500">{new Date(comment.createdAt).toLocaleString()}</p>
                 </div>
               </div>
-              <p className="text-gray-700 whitespace-pre-line">{comment.content}</p>
+              <p className="text-slate-300 whitespace-pre-line">{comment.content}</p>
             </div>
           ))
         )}

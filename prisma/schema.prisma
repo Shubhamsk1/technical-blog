@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -29,7 +29,7 @@ model Blog {
   excerpt     String
   cover       String?
   category    String
-  tags        String    @default("")
+  tags        String[]
   views       Int       @default(0)
   readTime    Int       @default(1)
   published   Boolean   @default(false)

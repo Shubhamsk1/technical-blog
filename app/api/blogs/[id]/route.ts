@@ -1,7 +1,7 @@
 // app/api/blogs/[id]/route.ts
 import { prisma } from '@/lib/db';
 import { verifyToken } from '@/lib/auth';
-import { formatTags, serializeTags } from '@/lib/blogs';
+import { formatTags, normalizeTags } from '@/lib/blogs';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
@@ -95,7 +95,7 @@ export async function PUT(
 
     const updateData: any = { ...body };
     if ('tags' in body) {
-      updateData.tags = serializeTags(body.tags);
+      updateData.tags = normalizeTags(body.tags);
     }
     if (typeof body.published === 'boolean') {
       updateData.publishedAt = body.published
