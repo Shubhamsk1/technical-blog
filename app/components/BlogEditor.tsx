@@ -4,56 +4,12 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { BlockNoteView } from "@blocknote/mantine";
-import { useCreateBlockNote, createReactBlockSpec } from "@blocknote/react";
-import { BlockNoteSchema, defaultBlockSpecs } from "@blocknote/core";
+import { useCreateBlockNote } from "@blocknote/react";
 import "@blocknote/core/fonts/inter.css";
 import "@blocknote/mantine/style.css";
 
-const Excalidraw = dynamic(
-  () => import('@excalidraw/excalidraw').then((mod) => mod.Excalidraw),
-  { ssr: false }
-);
+const ExcalidrawModal = dynamic(() => import('./ExcalidrawModal'), { ssr: false });
 
-export const ExcalidrawBlock = createReactBlockSpec(
-  {
-    type: "excalidraw",
-    propSchema: {
-      data: {
-        default: "{}",
-      },
-    },
-    content: "none",
-  },
-  {
-    render: () => {
-      return (
-        <div
-          contentEditable={false}
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: '600px',
-            borderRadius: '12px',
-            overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.1)',
-            boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8)',
-            margin: '2rem 0',
-            background: '#fff',
-          }}
-        >
-          <Excalidraw />
-        </div>
-      );
-    },
-  }
-);
-
-const schema = BlockNoteSchema.create({
-  blockSpecs: {
-    ...defaultBlockSpecs,
-    excalidraw: ExcalidrawBlock(),
-  },
-});
 
 const categories = [
   'Web Development',
@@ -90,6 +46,7 @@ export default function BlogEditor({
   });
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState<'write' | 'preview'>('write');
+  const [showWhiteboard, setShowWhiteboard] = useState(false);
 
   let parsedContent;
   try {
@@ -99,7 +56,6 @@ export default function BlogEditor({
   }
 
   const editor = useCreateBlockNote({
-    schema,
     initialContent: parsedContent,
   });
 
@@ -162,9 +118,7 @@ export default function BlogEditor({
     }
   };
 
-  const insertWhiteboard = () => {
-    editor.insertBlocks([{ type: "excalidraw" }], editor.getTextCursorPosition().block, "after");
-  };
+
 
   return (
     <form
@@ -196,10 +150,10 @@ export default function BlogEditor({
         <div className="sticky top-[73px] z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-slate-950/95 p-3 backdrop-blur-xl">
           <button 
              type="button" 
-             onClick={insertWhiteboard} 
+             onClick={() => setShowWhiteboard(true)}
              className="rounded-lg bg-cyan-300/10 px-3 py-1.5 text-xs font-bold text-cyan-300 border border-cyan-300/20 hover:bg-cyan-300 hover:text-slate-950 transition"
           >
-            + Add Whiteboard
+            ✏️ Open Whiteboard
           </button>
           <div className="flex rounded-xl border border-white/10 bg-white/[0.05] p-1">
             {(['write', 'preview'] as const).map((mode) => (
@@ -232,6 +186,9 @@ export default function BlogEditor({
           </article>
         )}
       </section>
+
+      {/* Excalidraw full-screen modal */}
+      <ExcalidrawModal open={showWhiteboard} onClose={() => setShowWhiteboard(false)} />
 
       <aside className="space-y-5 lg:sticky lg:top-24 lg:h-fit">
         <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-5 shadow-2xl shadow-fuchsia-950/10 backdrop-blur">
